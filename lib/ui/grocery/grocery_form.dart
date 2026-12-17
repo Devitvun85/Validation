@@ -1,4 +1,7 @@
+import 'dart:collection';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class GroceryForm extends StatefulWidget {
   const GroceryForm({super.key});
@@ -10,6 +13,8 @@ class GroceryForm extends StatefulWidget {
 class _GroceryFormState extends State<GroceryForm> {
   String itenName = "";
 
+  String itemQuantity = '';
+
   bool get showMessage => itenName.isNotEmpty;
   bool get isValueValid => itenName.length >= 5 && itenName.contains("ronan");
 
@@ -18,7 +23,26 @@ class _GroceryFormState extends State<GroceryForm> {
 
   Color get messageColor => isValueValid ? Colors.green : Colors.red;
 
-  // TODO Task 2.1 : add the quantity state + its validation (between 5 and 10)
+  // TODO: Task 2.1 : add the quantity state + its validation (between 5 and 10)
+  bool get showQuantity => itemQuantity.isNotEmpty;
+  bool get isQuantityValid {
+    int? quantity = int.tryParse(itemQuantity);
+    if (quantity == null) {
+      return false;
+    } else {
+      return quantity >= 5 && quantity <= 10;
+    }
+  }
+
+  String get quantityMessageText =>
+      isQuantityValid ? "valid" : "Quantity must be between 5 and 10";
+  Color get quantityMessageColor => isQuantityValid ? Colors.green : Colors.red;
+
+  void onQuantityChange(String newValue) {
+    setState(() {
+      itemQuantity = newValue;
+    });
+  }
 
   // TODO Task 2.2 : add the selected category state
 
@@ -56,10 +80,19 @@ class _GroceryFormState extends State<GroceryForm> {
           if (showMessage)
             Text(messageText, style: TextStyle(color: messageColor)),
 
-          // TODO Task 2.1 : add the quantity TextField (digits only) + its message
-
+          // TODO: Task 2.1 : add the quantity TextField (digits only) + its message
+          TextField(
+            decoration: InputDecoration(label: Text('Quantity')),
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            onChanged: onQuantityChange,
+          ),
+          if (showQuantity)
+            Text(
+              quantityMessageText,
+              style: TextStyle(color: quantityMessageColor),
+            ),
           // TODO Task 2.2 : add the category DropdownButton
-
           Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
