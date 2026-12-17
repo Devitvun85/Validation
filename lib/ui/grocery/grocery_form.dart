@@ -2,21 +2,26 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:grocery_project/models/grocery.dart';
+import 'package:grocery_project/models/grocery.dart';
 
 class GroceryForm extends StatefulWidget {
-  const GroceryForm({super.key});
+  const GroceryForm({super.key,});
+
 
   @override
   State<GroceryForm> createState() => _GroceryFormState();
 }
 
 class _GroceryFormState extends State<GroceryForm> {
-  String itenName = "";
+  String itemName = "";
 
   String itemQuantity = '';
 
-  bool get showMessage => itenName.isNotEmpty;
-  bool get isValueValid => itenName.length >= 5 && itenName.contains("ronan");
+  GroceryCategory itemCategory = GroceryCategory.fruit;
+
+  bool get showMessage => itemName.isNotEmpty;
+  bool get isValueValid => itemName.length >= 5 && itemName.contains("ronan");
 
   String get messageText =>
       isValueValid ? "Valid" : "5 chars min and should contain ronan";
@@ -45,13 +50,46 @@ class _GroceryFormState extends State<GroceryForm> {
   }
 
   // TODO Task 2.2 : add the selected category state
+  void onCategoryChagne(GroceryCategory? newValue) {
+    if (newValue == null) return;
+    setState(() {
+      itemCategory = newValue;
+    });
+  }
 
   // TODO Task 2.3 : add a getter isFormValid
+  bool get isFormValid {
+    if (isValueValid && isQuantityValid) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
   void onCreate() {
     // TODO Task 2.4 :
-    //  1 - Create a grocery with the name, quantity and category
-    //  2 - Send it back to the GroceryScreen and close the form
+    //  1 - Create a grocery with the name, quantity and category ...Navigator.pop
+    // final int? quantity = int.tryParse(itemQuantity);
+    // // If the text cannot be converted to a number, stop here.
+    // if (quantity == null) return null;
+    // final newGrocery = Grocery(
+    //   name: itemName,
+    //   quantity: int.parse(itemQuantity),
+    //   category: itemCategory,
+    // );
+    //   2 - Send it back to the GroceryScreen and close the form
+    // Navigator.pop<Grocery>(context,newGrocery);
+
+    //   2 - Send it back to the GroceryScreen and close the form
+    final int? quantity = int.tryParse(itemQuantity);
+    if (quantity == null) return ;
+    final newGrocery = Grocery(
+      name: itemName,
+      quantity: quantity,
+      category: itemCategory,
+    );
+// // Give the grocery to the screen.
+    Navigator.pop<Grocery>(context, newGrocery);       // Close the form.
   }
 
   void onCancel() {
@@ -61,7 +99,7 @@ class _GroceryFormState extends State<GroceryForm> {
 
   void onNameChanged(String newValue) {
     setState(() {
-      itenName = newValue;
+      itemName = newValue;
     });
   }
 
@@ -93,6 +131,24 @@ class _GroceryFormState extends State<GroceryForm> {
               style: TextStyle(color: quantityMessageColor),
             ),
           // TODO Task 2.2 : add the category DropdownButton
+          DropdownButton<GroceryCategory>(
+            value: itemCategory, //the choice the dropdown shows as selected.
+            isExpanded: true,
+            items: [
+              for (GroceryCategory category in GroceryCategory.values)
+                DropdownMenuItem<GroceryCategory>(
+                  value: category,
+                  child: Row(
+                    children: [
+                      Container(width: 15, height: 15, color: category.color),
+                      SizedBox(width: 10),
+                      Text(category.label),
+                    ],
+                  ),
+                ),
+            ],
+            onChanged: onCategoryChagne,
+          ),
           Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -100,7 +156,10 @@ class _GroceryFormState extends State<GroceryForm> {
               ElevatedButton(onPressed: onCancel, child: Text("Cancel")),
               SizedBox(width: 10),
               // TODO Task 2.3 : disable this button when the form is invalid
-              ElevatedButton(onPressed: onCreate, child: Text("Create")),
+              ElevatedButton(
+                onPressed: isFormValid ? onCreate : null,
+                child: Text("Create"),
+              ),
             ],
           ),
         ],

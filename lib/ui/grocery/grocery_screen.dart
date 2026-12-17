@@ -16,16 +16,32 @@ class GroceryScreen extends StatefulWidget {
 }
 
 class _GroceryScreenState extends State<GroceryScreen> {
-  void onCreateGrocery() {
+  // void onGroceryCreated(Grocery grocery) {
+  //   setState(() {
+  //     widget.groceryService.addGrocery(grocery);
+  //   });
+  // }
+
+  void onCreateGrocery() async {
     // TODO: Task 1.3 : open the GroceryForm in a modal bottom sheet
-    showModalBottomSheet(
+    final Grocery? newGocery = await showModalBottomSheet(
       //where ti show : mylocation
       context: context,
       isScrollControlled: true,
-      builder: (context) =>  GroceryForm(),
-
+      builder: (context) => SizedBox(
+        height: 500,
+        child: GroceryForm(
+          //Create a GroceryForm. Give it my function onGroceryCreated
+          //and call that function onCreated inside the form.
+        ),
+      ),
     );
-
+    if (newGocery == null) {
+      return;
+    }
+    setState(() {
+      widget.groceryService.addGrocery(newGocery);
+    });
     // TODO Part 3 : get the created grocery,
     //   add it using the grocery service and refresh the screen
   }
