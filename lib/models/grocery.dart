@@ -3,7 +3,6 @@ import 'dart:ui';
  
 const uuid = Uuid();
 
-
 enum GroceryCategory {
   vegetables('Vegetables', Color.fromARGB(255, 0, 255, 128)),
   fruit('Fruit', Color.fromARGB(255, 145, 255, 0)),
@@ -16,12 +15,14 @@ enum GroceryCategory {
   hygiene('Hygiene', Color.fromARGB(255, 149, 0, 255)),
   other('Other', Color.fromARGB(255, 0, 225, 255));
 
+//p1,1.1.groceryCategory store? label,color
   final String label;
   final Color color;
 
   const GroceryCategory(this.label, this.color);
 }
 
+//p1,1.grocery store? id,name,quantity,category
 class Grocery {
   Grocery({
     required this.name,
