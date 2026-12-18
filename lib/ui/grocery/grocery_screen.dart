@@ -24,17 +24,20 @@ class _GroceryScreenState extends State<GroceryScreen> {
 
   void onCreateGrocery() async {
     // TODO: Task 1.3 : open the GroceryForm in a modal bottom sheet
+    //   showModalBottomSheet(context: context,
+    //   isScrollControlled: true,
+    //   builder: (context) =>  GroceryForm(),);
+    //2.4
     final Grocery? newGocery = await showModalBottomSheet(
       //where ti show : mylocation
       context: context,
       isScrollControlled: true,
-      builder: (context) => SizedBox(
-        height: 500,
-        child: GroceryForm(
+      builder: (context) =>
+         GroceryForm(
           //Create a GroceryForm. Give it my function onGroceryCreated
           //and call that function onCreated inside the form.
         ),
-      ),
+      
     );
     if (newGocery == null) {
       return;

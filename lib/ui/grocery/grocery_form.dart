@@ -17,12 +17,11 @@ class _GroceryFormState extends State<GroceryForm> {
   String itemName = "";
 
   String itemQuantity = '';
-
+//2.2
   GroceryCategory itemCategory = GroceryCategory.fruit;
 
   bool get showMessage => itemName.isNotEmpty;
   bool get isValueValid => itemName.length >= 5 && itemName.contains("ronan");
-
   String get messageText =>
       isValueValid ? "Valid" : "5 chars min and should contain ronan";
 
@@ -38,7 +37,6 @@ class _GroceryFormState extends State<GroceryForm> {
       return quantity >= 5 && quantity <= 10;
     }
   }
-
   String get quantityMessageText =>
       isQuantityValid ? "valid" : "Quantity must be between 5 and 10";
   Color get quantityMessageColor => isQuantityValid ? Colors.green : Colors.red;
@@ -88,8 +86,8 @@ class _GroceryFormState extends State<GroceryForm> {
       quantity: quantity,
       category: itemCategory,
     );
-// // Give the grocery to the screen.
-    Navigator.pop<Grocery>(context, newGrocery);       // Close the form.
+// Close this form and send newGrocery back to the screen that opened it.
+    Navigator.pop<Grocery>(context, newGrocery);       
   }
 
   void onCancel() {
